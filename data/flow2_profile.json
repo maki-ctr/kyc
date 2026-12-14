@@ -8,7 +8,8 @@
   "review": {
     "reason": "periodic",
     "last_review_years_ago": 5,
-    "deadline_days": 60
+    "reference": "KC-4F7Q-29",
+    "stages_days": { "now": 60, "limits": 61, "restrict": 91 }
   },
   "items": [
     { "id": "full_name", "group": "you", "label": "Full name", "value": "Martine Dubois", "status": "ok", "editable": false },

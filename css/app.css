@@ -55,3 +55,14 @@ ul.items fieldset { margin:0; }
 .badge.warn { background:#fff1d6; color:#6b4000; white-space:normal; text-align:right; }
 button.small { padding:.45rem .7rem; font-size:.9rem; flex:none; }
 input + fieldset { margin-top:1.25rem; }
+/* flow 2, Keep Current v0.2 */
+ol.stages { list-style:none; padding:0; margin:.4rem 0 0; border-left:3px solid var(--line); }
+ol.stages li { padding:.35rem 0 .55rem .9rem; position:relative; }
+ol.stages li::before { content:""; position:absolute; left:-.45rem; top:.65rem; width:.6rem; height:.6rem; border-radius:50%; background:var(--blue); }
+ol.stages li.limits::before { background:var(--warn); }
+ol.stages li.restrict::before { background:#a3160b; }
+ol.stages li strong { display:block; color:var(--navy); }
+ol.stages li span { color:var(--grey); font-size:.95rem; }
+.ref { font-family:"Courier New", monospace; font-weight:700; letter-spacing:.04em; }
+button.route[disabled] { opacity:.5; cursor:not-allowed; }
+.card > h2.group:first-child { margin-top:0; }

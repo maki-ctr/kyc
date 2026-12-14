@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kycBank prototype: Onboarding and KYC Refresh</title>
+<title>kycBank prototype: Keep Current</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="A personal portfolio prototype by Malick Manso. kycBank is a fictional bank.">
 <style>
@@ -23,6 +23,7 @@
   td { padding:.45rem .25rem; border-bottom:1px solid #e3e6ea; color:var(--grey); }
   td:first-child { color:var(--navy); font-weight:700; white-space:nowrap; padding-right:1rem; }
   a.cta { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:.75rem 1.2rem; border-radius:6px; font-weight:700; }
+  a.cta.secondary { background:#fff; color:var(--navy); border:1px solid var(--navy); }
   a.cta:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
   footer { font-size:.8rem; color:var(--grey); border-top:1px solid #e3e6ea; padding-top:1rem; margin-top:2rem; }
 </style>
@@ -31,25 +32,25 @@
 <div class="banner">Prototype. kycBank is a fictional bank. No real accounts, checks or data.</div>
 <main>
   <div class="brand">kycBank</div>
-  <h1>Onboarding and KYC Refresh</h1>
-  <p>A clickable prototype of how a Belgian retail bank could open accounts remotely for newcomers and refresh existing customers' details under the EU AML Regulation, which applies from 10 July 2027.</p>
+  <h1>Keep Current: due-diligence updates customers finish and trust</h1>
+  <p>A clickable prototype of how a Belgian retail bank could keep customers' files up to date under the EU AML Regulation, which applies from 10 July 2027. It asks only for what is missing or expired, never sends a link, and shows what happens and when.</p>
 
   <div class="card">
-    <h2>Two flows, one design</h2>
+    <h2>One engine, two entry points</h2>
     <ul>
-      <li><strong>New customer:</strong> a newcomer to Belgium opens an account from their phone, sees the documents they need before any form starts, and learns in plain words which level of checks applies and what happens next.</li>
-      <li><strong>Existing customer:</strong> a customer whose review is due confirms what is still right and supplies only what is missing or out of date.</li>
+      <li><strong>Existing customer (lead journey):</strong> a customer whose review is due checks a reference code, sees the deadline and what happens after it, confirms what is still right, and refreshes their ID from itsme or the EU wallet. A photo is the fallback.</li>
+      <li><strong>New customer:</strong> a newcomer opens an account from their phone and learns in plain words which level of checks applies. Being reworked for non-EU arrivals waiting for their residence card.</li>
     </ul>
   </div>
 
-  <p><a class="cta" href="open.html">Try the new-customer flow</a> &nbsp; <a class="cta" href="refresh.html">Try the existing-customer flow</a></p>
+  <p><a class="cta" href="refresh.html">Try the refresh flow</a> &nbsp; <a class="cta secondary" href="open.html">Try the new-customer flow</a></p>
 
   <div class="card">
     <h2>Progress</h2>
     <table>
       <tr><td>v0.1</td><td>Brief, current-state journey map, rule notes, illustrative tier table, interview guide. Drafted.</td></tr>
-      <tr><td>v0.2</td><td>Interviews; both flows clickable. Due 31 Jan 2027.</td></tr>
-      <tr><td>v1.0</td><td>Usability test with five people, one iteration, case study. Due 21 Feb 2027.</td></tr>
+      <tr><td>v0.2</td><td>Refresh flow as Keep Current: no-link notice, staged escalation, digital ID first. Built. Interviews and the waiting-period rework of the new-customer flow due 31 Jan 2027.</td></tr>
+      <tr><td>v1.0</td><td>Offline route, joint-account status, Analyst view of an AI-prepared case; French and Dutch; usability test with five people, one iteration, case study. Due 21 Feb 2027.</td></tr>
     </table>
   </div>
 

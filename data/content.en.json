@@ -199,9 +199,29 @@
       "title": "Time to check your details, {name}",
       "reason_periodic": "We last checked your details {years} years ago. EU law asks banks to keep them up to date, at least every five years for most customers.",
       "reason_expired": "Your identity document on file has also expired.",
-      "deadline": "Please do this by {date}.",
-      "consequence": "You can keep using your account as normal. If we haven't heard from you by then, we'll remind you, and we may have to limit some services until it's done.",
-      "effort": "Most of it is already filled in. You only confirm what's still right and update what isn't.",
+      "channel_title": "How to know this is really kycBank",
+      "channel": "You're reading this inside your kycBank app. We never send a link to update your details. If an email or text asks you to click one, don't.",
+      "reference": "Your reference is {ref}. The same reference is on our letter, and any branch can confirm it.",
+      "stages_title": "What happens and when",
+      "stages": [
+        {
+          "key": "now",
+          "label": "Until {date}",
+          "text": "Your account works as normal. Please check your details in this period."
+        },
+        {
+          "key": "limits",
+          "label": "From {date}",
+          "text": "We remind you by letter and phone. New cards and transfers outside the EU are paused. Salary, bills and payments within the EU keep working."
+        },
+        {
+          "key": "restrict",
+          "label": "From {date}",
+          "text": "The account is restricted until your details are checked. You can still finish in the app, at a branch or by phone."
+        }
+      ],
+      "stages_note": "Illustrative stages for this prototype. Each bank sets its own.",
+      "effort": "Most of it is already filled in. You confirm what's still right and update what isn't. You'll need itsme or your new ID card; it takes about five minutes.",
       "start": "Check my details"
     },
     "datause": {
@@ -226,15 +246,39 @@
       "change": "Change",
       "keep": "Keep as it was",
       "locked": "To correct this, contact us: it needs a check of your identity document.",
-      "action_needed": "Action needed"
+      "action_needed": "Action needed",
+      "prepared": "We compared your file with what the law asks for today. This list was prepared automatically and checked by a colleague (simulated)."
     },
     "update": {
       "title": "Update what changed",
       "renew_title": "Renew your identity document",
-      "renew_eid": "Read my new eID with itsme (simulated)",
-      "renew_doc": "Take a photo of my new ID card (simulated)",
-      "renew_done": "New identity document received (simulated).",
-      "why_id": "An expired document can't confirm who you are any more, so we need the new one."
+      "why_id": "An expired document can't confirm who you are any more, so we need the new one.",
+      "renew_wallet": "Share my new ID from itsme or the EU wallet (simulated)",
+      "renew_wallet_note": "Updates your document number and expiry date in one step.",
+      "renew_fallback": "I can't use itsme or the wallet",
+      "fallback_q": "Why not? We note this because the law asks us to use a digital ID where we can.",
+      "fallback_reasons": [
+        {
+          "value": "no_app",
+          "label": "I don't have itsme or the EU wallet"
+        },
+        {
+          "value": "phone",
+          "label": "My phone doesn't support it"
+        },
+        {
+          "value": "failed",
+          "label": "I tried and it didn't work"
+        },
+        {
+          "value": "other",
+          "label": "Another reason"
+        }
+      ],
+      "renew_photo": "Take a photo of my new ID card (simulated)",
+      "fallback_back": "Use itsme or the EU wallet instead",
+      "renew_done_wallet": "New identity document received from itsme (simulated).",
+      "renew_done_photo": "Photo received (simulated). A colleague checks it before it's accepted."
     },
     "done": {
       "title": "Thank you, your details are up to date (simulated)",
@@ -244,7 +288,8 @@
       "review_note": "Because of what changed, the extra checks now apply. We'll message you if we need anything else.",
       "compare": "A full re-onboarding would have asked for {full} items.",
       "restart": "Start again",
-      "log": "Show test log"
+      "log": "Show test log",
+      "reference": "Reference {ref}."
     }
   }
 }

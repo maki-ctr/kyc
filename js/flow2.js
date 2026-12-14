@@ -20,7 +20,7 @@
 
   let s;
   function reset() {
-    s = { i: 0, agreed: false, change: {}, values: {}, idRenewed: false, typed: 0, log: [], start: Date.now() };
+    s = { i: 0, agreed: false, change: {}, values: {}, idRenewed: false, idRoute: null, fallbackOpen: false, fallbackReason: null, typed: 0, log: [], start: Date.now() };
     for (const it of P.items) s.values[it.id] = it.value;
   }
   reset();
@@ -59,9 +59,11 @@
     notice: {
       html: () => {
         const n = RC.notice, expired = P.items.some(i => i.status === "expired");
+        const stages = n.stages.map(st => `<li class="stage ${st.key}"><strong>${st.label.replace("{date}", fmt(addDays(P.review.stages_days[st.key])))}</strong><span>${st.text}</span></li>`).join("");
         return `<h1 tabindex="-1">${n.title.replace("{name}", esc(P.customer.first_name))}</h1>
           <p>${n.reason_periodic.replace("{years}", P.review.last_review_years_ago)}${expired ? " " + n.reason_expired : ""}</p>
-          <div class="card"><strong>${n.deadline.replace("{date}", fmt(addDays(P.review.deadline_days)))}</strong><p class="muted">${n.consequence}</p></div>
+          <div class="note"><strong>${n.channel_title}</strong><br>${n.channel}<br>${n.reference.replace("{ref}", `<span class="ref">${esc(P.review.reference)}</span>`)}</div>
+          <h2 class="group">${n.stages_title}</h2><ol class="stages">${stages}</ol><p class="hint">${n.stages_note}</p>
           <p>${n.effort}</p>`;
       },
       ok: () => true, next: RC.notice.start
@@ -72,7 +74,7 @@
       ok: () => s.agreed
     },
     review: {
-      html: () => `<h1 tabindex="-1">${RC.review.title}</h1><p class="lead">${RC.review.lead}</p>` +
+      html: () => `<h1 tabindex="-1">${RC.review.title}</h1><p class="lead">${RC.review.lead}</p><div class="sim">${RC.review.prepared}</div>` +
         Object.entries(RC.review.groups).map(([g, title]) =>
           `<h2 class="group">${title}</h2><ul class="items">${P.items.filter(i => i.group === g).map(row).join("")}</ul>`).join(""),
       ok: () => P.items.filter(i => i.status === "missing").every(i => s.values[i.id])
@@ -82,9 +84,14 @@
         const U = RC.update;
         let h = `<h1 tabindex="-1">${U.title}</h1><div class="sim">${C.identity.simulated}</div>`;
         if (P.items.some(i => i.action === "renew_id")) {
-          h += `<div class="card"><h2 class="group">${U.renew_title}</h2><p class="muted">${U.why_id}</p>` +
-            (s.idRenewed ? `<p class="done-tick">${U.renew_done}</p>`
-              : `<button class="route" data-renew="eid"><strong>${U.renew_eid}</strong></button><button class="route" data-renew="doc"><strong>${U.renew_doc}</strong></button>`) + `</div>`;
+          let body;
+          if (s.idRenewed) body = `<p class="done-tick">${s.idRoute === "wallet" ? U.renew_done_wallet : U.renew_done_photo}</p>`;
+          else if (!s.fallbackOpen) body = `<button class="route" data-renew="wallet"><strong>${U.renew_wallet}</strong>${U.renew_wallet_note}</button>
+              <button class="secondary small" data-fallback="open">${U.renew_fallback}</button>`;
+          else body = `<fieldset><legend>${U.fallback_q}</legend>${U.fallback_reasons.map(o => `<label class="opt"><input type="radio" name="fallback_reason" value="${o.value}" ${s.fallbackReason === o.value ? "checked" : ""}><span>${esc(o.label)}</span></label>`).join("")}</fieldset>
+              <button class="route" data-renew="photo" ${s.fallbackReason ? "" : "disabled"}><strong>${U.renew_photo}</strong></button>
+              <button class="secondary small" data-fallback="close">${U.fallback_back}</button>`;
+          h += `<div class="card"><h2 class="group">${U.renew_title}</h2><p class="muted">${U.why_id}</p>${body}</div>`;
         }
         for (const it of P.items.filter(i => s.change[i.id])) {
           h += it.tier_question ? radio(TQ(it.tier_question), s.values[it.id], it.id)
@@ -101,7 +108,7 @@
         const acted = actions();
         const due = new Date(); due.setMonth(due.getMonth() + r.details.review_interval_months);
         return `<h1 tabindex="-1">${r.tier === "enhanced" ? D.title_review : D.title}</h1>
-          <p>${D.summary.replace("{confirmed}", P.items.length - acted).replace("{updated}", acted)}</p>
+          <p>${D.summary.replace("{confirmed}", P.items.length - acted).replace("{updated}", acted)} ${D.reference.replace("{ref}", esc(P.review.reference))}</p>
           ${r.tier === "enhanced" ? `<div class="sim">${D.review_note}</div>` : ""}
           <p>${D.next_review.replace("{date}", fmt(due))}</p>
           <p class="muted">${D.compare.replace("{full}", P.meta.full_reonboarding_items)}</p>
@@ -124,6 +131,7 @@
     const lines = s.log.map((e, n) => `${e.screen}: ${Math.round(((s.log[n + 1] ? s.log[n + 1].t : end) - e.t) / 1000)} s`);
     return [`Tier after refresh: ${result().tier}`, `Screens: ${s.log.length}`, `Items shown pre-filled: ${P.items.length}`,
       `Items the customer had to act on: ${actions()}`, `Fields typed: ${s.typed}`,
+      `Identity route: ${s.idRoute || "not needed"}${s.fallbackReason ? ` (fallback reason: ${s.fallbackReason})` : ""}`,
       `Full re-onboarding would ask: ${P.meta.full_reonboarding_items} items`,
       `Total time: ${Math.round((end - s.start) / 1000)} s`, "", ...lines].join("\n");
   }
@@ -143,6 +151,7 @@
   $screen.addEventListener("change", e => {
     const t = e.target;
     if (t.id === "agreed") s.agreed = t.checked;
+    if (t.type === "radio" && t.name === "fallback_reason") { s.fallbackReason = t.value; render(); return; }
     if (t.type === "radio") s.values[t.name] = t.value;
     refreshNext();
   });
@@ -161,7 +170,8 @@
       if (!s.change[id]) s.values[id] = item(id).value;
       render();
     }
-    else if (t.dataset.renew) { s.idRenewed = true; render(); }
+    else if (t.dataset.renew) { s.idRenewed = true; s.idRoute = t.dataset.renew; render(); }
+    else if (t.dataset.fallback) { s.fallbackOpen = t.dataset.fallback === "open"; if (!s.fallbackOpen) s.fallbackReason = null; render(); }
     else if (t.id === "restart") { reset(); render(); }
     else if (t.id === "showlog") { document.getElementById("log").innerHTML = `<pre class="log">${esc(testLog())}</pre>`; }
   });
