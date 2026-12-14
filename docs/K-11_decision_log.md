@@ -1,6 +1,6 @@
 # K-11 Decision log
 
-*Personal project with a fictional bank (kycBank). One entry per decision, with the option rejected. "Proposed" entries wait for Malick's confirmation; D-04 to D-13 were accepted when he reviewed flow 1, D-14 to D-25 on 14 Dec 2026 after the Belgian market research.*
+*Personal project with a fictional bank (kycBank). One entry per decision, with the option rejected. "Proposed" entries wait for Malick's confirmation; D-04 to D-13 were accepted when he reviewed flow 1, D-14 to D-25 on 14 Dec 2026 after the Belgian market research, D-26 and D-27 the same day after the market input on KYC AI Product Owner postings.*
 
 | ID | Date | Decision | Option rejected | Why | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -29,3 +29,5 @@
 | D-23 | 13 Dec 2026 | Flow 1 serves non-EU arrivals in the waiting period: open from a passport and a pending residence application, limited until the residence card and national register number arrive | Flow 1 for all newcomers | EEA residents can already open online at large banks and neobanks; the waiting period is the gap | Decided, 14 Dec 2026 |
 | D-24 | 14 Dec 2026 | An Analyst view in v1.0 shows one scripted agentic refresh case: agent steps, sources, and the analyst's decision | No bank-side view | Shows where AI prepares and a person decides, as AMLR Article 76(5) requires for tier changes; no live model because no data leaves the browser | Decided, 14 Dec 2026 |
 | D-25 | 13 Dec 2026 | Languages: English, French and Dutch | English and Portuguese | Belgian users; Portuguese was for the Mozambique version, now dropped | Decided, 14 Dec 2026 |
+| D-26 | 14 Dec 2026 | A pilot KPI sheet (K-12) treats the Analyst view as a bank pilot: review time, send-back rate, override rate, source coverage, tier-change detection, consistency; baselines labelled as assumptions; in v0.2 | Usability measures only | Two Brussels freelance postings for a KYC AI Product Owner ask for measurable pilot KPIs | Decided, 14 Dec 2026 |
+| D-27 | 14 Dec 2026 | An AI behaviour test set (K-13) of 15 to 20 synthetic cases, run against a live model outside the prototype, each case three times; written up as one finding and one change; in v0.2. Joint-account status moves from v1.0 to after v1.0 to keep the budget | Run the test set against the scripted Analyst view | Scripted outputs pass by construction, so only a live model gives a real finding; the same postings ask the PO to validate AI behaviour | Decided, 14 Dec 2026 |

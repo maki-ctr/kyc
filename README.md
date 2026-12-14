@@ -14,6 +14,7 @@ The prototype shows how a Belgian retail bank could open accounts remotely for n
 | data/tier_table.json | K-04 | Illustrative tier table: questions, "why we ask", tiers, next steps, test cases |
 | docs/K-05_interview_guide.md | K-05 | Interview guide, consent wording, notes and synthesis templates |
 | docs/K-11_decision_log.md | K-11 | Decisions with the option rejected |
+| docs/K-12_pilot_kpis.md | K-12 | Pilot KPI sheet for the Analyst view |
 | index.html | | Landing page |
 | open.html, js/flow1.js, css/app.css | K-06 | Flow 1: a newcomer opens an account (9 screens) |
 | refresh.html, js/flow2.js | K-07 | Flow 2: an existing customer refreshes their details (5 screens) |

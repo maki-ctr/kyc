@@ -44,11 +44,12 @@ All three personas are illustrative. Their problems are hypotheses until the int
 2. Usability test with five people on both flows: completion rate, time to complete, hesitation points.
 3. Flow 1 against the current state: steps, documents and fields compared with K-02.
 4. Flow 2 against a full re-onboarding: fields the customer must touch when only expired items are asked for; share finished on the first attempt; share finished without a branch visit.
-5. Optional: original PreBank against flow 1.
+5. Pilot KPIs for the Analyst view (K-12) and an AI behaviour test set run against a live model (K-13).
+6. Optional: original PreBank against flow 1.
 
 ## Scope
 
-**In:** current-state journey map from public bank pages; illustrative tier table; flows 1 and 2 clickable end to end; a no-link notice with reference code and staged escalation; digital identity first with a recorded photo fallback; "why we ask" on every question; data-use screen; offline route and Analyst view in v1.0; usability test and one iteration; English, French and Dutch.
+**In:** current-state journey map from public bank pages; illustrative tier table; flows 1 and 2 clickable end to end; a no-link notice with reference code and staged escalation; digital identity first with a recorded photo fallback; "why we ask" on every question; data-use screen; pilot KPI sheet and AI behaviour test set in v0.2; offline route and Analyst view in v1.0; usability test and one iteration; English, French and Dutch.
 
 **Out:** real identity checks, real screening, real bank systems, a live AI model, storage of any data, personal documents of test users, a business-customer flow, a Mozambique version (dropped 13 Dec 2026).
 
@@ -65,5 +66,7 @@ All three personas are illustrative. Their problems are hypotheses until the int
 | Release | Date | Contents |
 | --- | --- | --- |
 | v0.1 | Sun 10 Jan 2027 | Brief, journey map, rule notes, tier table, interview guide |
-| v0.2 | Sun 31 Jan 2027 | Interviews and synthesis; flow 2 as Keep Current (no-link notice, escalation stages, digital ID first); flow 1 reworked for the waiting period |
-| v1.0 | Sun 21 Feb 2027 | Offline route (flow 3), joint-account status, Analyst view; French and Dutch; usability test, iteration, release notes, case study and video |
+| v0.2 | Sun 31 Jan 2027 | Interviews and synthesis; flow 2 as Keep Current (no-link notice, escalation stages, digital ID first); flow 1 reworked for the waiting period; pilot KPI sheet (K-12) and AI behaviour test set (K-13) |
+| v1.0 | Sun 21 Feb 2027 | Offline route (flow 3), Analyst view; French and Dutch; usability test, iteration, release notes, case study and video |
+
+After v1.0: joint-account status (moved out of v1.0 by D-27 to keep the budget).
