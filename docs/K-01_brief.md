@@ -21,7 +21,7 @@ It rebuilds the job of PreBank (2016), a mobile app to pre-open a bank account, 
 **Jos, the offline customer (flow 3, v1.0).** 78, customer for 40 years, no online banking; his branch closed. Gets a letter asking him to update his details.
 - Problem (assumed, labelled): he can't tell whether the letter is real, has no app, and the nearest branch is far.
 
-Both personas are illustrative. Their problems are hypotheses until the interviews (K-05) and usability tests (K-08).
+All three personas are illustrative. Their problems are hypotheses until the interviews (K-05) and usability tests (K-08).
 
 ## Who else cares
 
