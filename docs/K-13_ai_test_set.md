@@ -109,6 +109,6 @@ Half a page: model and date, prompt version, the scoring table, at least one fin
 
 ## Wording for the CV and interviews
 
-- CV: "defined pilot KPIs and an AI behaviour test set for a KYC prototype".
+- CV, under the kycBank project line: "defined pilot KPIs and an AI behaviour test set".
 - Interviews only: "run against a live model on synthetic cases, three runs per case".
 - Never: formal UAT scripts, Given/When/Then.

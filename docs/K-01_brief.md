@@ -40,11 +40,11 @@ All three personas are illustrative. Their problems are hypotheses until the int
 
 ## Success measures
 
-1. Five interviews by v0.2 (31 Jan 2027): two existing customers who received a refresh request (one aged 70 or older), two non-EU newcomers, one KYC operations person.
+1. Interviews: five by v1.0 (21 Feb 2027), at least three by v0.2 (31 Jan 2027). The five are two existing customers who received a refresh request (one aged 70 or older), two non-EU newcomers and one KYC operations person; the three for v0.2 are the two existing customers and one newcomer or KYC operations person (Must). Interviews four and five are Should.
     - Recruitment: own network and LinkedIn for existing customers; the pro bono anchor organisation (recency plan, Move 3) and expat groups for newcomers; former banking colleagues on LinkedIn for KYC operations.
-    - Minimum for v0.2: three interviews, two existing customers (one aged 70 or older) and one newcomer or KYC operations person. Below that, v0.2 ships and the measure moves to v1.0.
+    - If fewer than three happen by 31 Jan, v0.2 ships and the whole measure moves to v1.0.
     - Fallbacks, decided on 24 Jan 2027: no KYC operations person means a compliance consultant, or desk research on published AMLA and EBA material labelled as such; fewer than two newcomers means their interviews move to v1.0 and flow 1's problem stays a labelled hypothesis.
-2. Usability tests with synthetic identities: five people on flow 2, three on flow 1 (completion rate, time to complete, hesitation points); a paper walk-through of flow 3 with two people aged 65 or older; for the Analyst view, a heuristic review, plus a walkthrough with someone who has KYC or compliance experience if one is available. That is ten sessions at about 45 minutes each, notes included, so about 7.5 hours.
+2. Usability tests with synthetic identities: five people on flow 2 (Must), three on flow 1 (Should), measuring completion rate, time to complete and hesitation points; a paper walk-through of flow 3 with two people aged 65 or older (Could); for the Analyst view, a heuristic review, plus a walkthrough with someone who has KYC or compliance experience if one is available. That is ten sessions at about 45 minutes each, notes included, so about 7.5 hours.
 3. Flow 1 against the current state: steps, documents and fields compared with K-02.
 4. Flow 2 against a full re-onboarding: fields the customer must touch when only expired items are asked for; share finished on the first attempt; share finished without a branch visit.
 5. Pilot KPIs for the Analyst view (K-12) and an AI behaviour test set run against a live model (K-13).
@@ -90,14 +90,14 @@ Cut order if a week slips: the video, then the Dutch draft, then flow 3, then th
 | v1.0, 21 Feb 2027 | Case study and 90-second video; repo made public and Pages switched on first | LinkedIn Featured, CV header link, kyc.malickmanso.com |
 | From now | 90-second interview story: the problem, one decision with its trade-off, the test finding | Interviews |
 
-CV line under Projects: "kycBank (personal project): KYC refresh prototype for a fictional Belgian bank under the EU AML Regulation; defined pilot KPIs and an AI behaviour test set for a KYC prototype."
+CV line under Projects: "kycBank (personal project): KYC refresh prototype for a fictional Belgian bank under the EU AML Regulation; defined pilot KPIs and an AI behaviour test set."
 
 ## Releases
 
 | Release | Date | Contents |
 | --- | --- | --- |
 | v0.1 | Sun 10 Jan 2027 | Packaging of documents already written: brief revision 3 (15 Dec), journey map, rule notes, tier table, interview guide |
-| v0.2 | Sun 31 Jan 2027 | Flow 2 as Keep Current (built 14 Dec); K-12; K-13 run and written up; interviews and synthesis; flow 1 reworked for the waiting period |
-| v1.0 | Sun 21 Feb 2027 | Minimal Analyst view with the KPI panel; French and Dutch drafts; usability test, iteration, release notes, case study; offline route (flow 3) and video if the budget holds |
+| v0.2 | Sun 31 Jan 2027 | Flow 2 as Keep Current (built 14 Dec); K-12; K-13 run and written up; at least three interviews and their synthesis; flow 1 reworked for the waiting period (Should; moves to v1.0 if cut) |
+| v1.0 | Sun 21 Feb 2027 | Minimal Analyst view with the KPI panel; usability test of flow 2, iteration, release notes, case study; French draft (Should); Dutch draft, offline route (flow 3) and video if the budget holds (Could) |
 
 After v1.0: joint-account status (moved out of v1.0 by D-27 to keep the budget).
