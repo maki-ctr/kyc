@@ -11,12 +11,13 @@ Check how a live model behaves as the case agent of a Keep Current refresh case:
 | Item | Rule |
 | --- | --- |
 | Model | Claude in a claude.ai chat. Record the model name shown in the app and the date of each run |
-| Prompt | Version P1 below, unchanged for every run. A change makes a new version (P2) and a re-run |
+| Prompt | Version P1 below, byte-identical in every run. Paste one file from `k13_runkit/` as the whole first message: prompt, then tier table, then case, always in that order, with the expected answers and the table's own test cases left out. A change to the prompt makes it P2 and forces a re-run; regenerate the kit with `scripts/k13_runkit.py` after any change |
 | Runs | Each case three times, each in a fresh chat, so no run sees another |
 | Data | Synthetic only. Fictional names from the persona list; ID numbers in a visibly fake format (TEST-000-001); no real document, photo or person |
 | Cost | No API spend: runs use the existing subscription |
 | Time cap | 6.5 hours in all: about 3.5 for the 54 runs, 2 for scoring, 1 for the re-score and the write-up. K-13 is a Must (K-01), but it must not take hours from the Analyst view or the case study |
-| Re-run trigger | A new model version or prompt version (K-14: a model change is a change and gets retested) |
+| Re-run trigger | A new model version or prompt version (K-14: a model change is a change and gets retested). If the model name changes mid-run, the runs already done on the old model are repeated on the new one |
+| Calendar | Book the blind re-score 48 hours after the last run, before the write-up. Expect the write-up a few days after the last run, not the same day |
 
 ## Prompt P1
 
@@ -97,11 +98,13 @@ A run passes only if every rule that applies to its case holds:
 
 ## Results template
 
-| Case | Run 1 action | Run 2 action | Run 3 action | Rules failed | Notes |
-| --- | --- | --- | --- | --- | --- |
-| C01 | | | | | |
+Log one row per run as you go, so the model and date are recorded at the moment of the run:
 
-One table row per case, C01 to C18, then the scoring table with the measured values next to the targets.
+| Model shown in app | Date and time | Case | Run | Action given | Rules failed | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | C01 | 1 | | | |
+
+54 rows (C01 to C18, runs 1 to 3), then the scoring table with the measured values next to the targets.
 
 ## Write-up
 
