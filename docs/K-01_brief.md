@@ -1,10 +1,10 @@
 # K-01 Brief: kycBank Onboarding and KYC Refresh
 
-*Personal project by Malick Manso with a fictional bank. Not client work. Version 0.2, 14 Dec 2026: refocused on Keep Current after the Belgian market research (D-18).*
+*Personal project by Malick Manso with a fictional bank. Not client work. Brief revision 3, 15 Dec 2026. Revision 2 (14 Dec) refocused on Keep Current (D-18); revision 3 applies the review of 15 Dec: budget, priorities, test scope, ethics and use in the job search (D-28 to D-30). Brief revisions are not release numbers.*
 
 ## Goal
 
-Show, with a clickable prototype and measured tests, how a Belgian retail bank could keep customers' due-diligence files current under the EU AML Regulation, which applies from 10 July 2027, in a way customers finish and trust. The product is **Keep Current**: one engine that knows what each file holds, asks only for what is missing or expired, and reaches people through a channel they can trust. It has two entry points: an existing customer whose review is due (the lead journey), and a non-EU newcomer who opens with a partial file and completes it when the residence card arrives.
+Show, with a clickable prototype and measured tests, how a Belgian retail bank could keep customers' due-diligence files current under the EU AML Regulation, which applies from 10 July 2027, in a way customers finish and trust. The product is **Keep Current**: one engine that knows what each file holds, asks only for what is missing or expired, and reaches people through a channel they can trust. It has two entry points: an existing customer whose review is due (the lead journey), and a non-EU newcomer who opens with a partial file and completes it when the residence card arrives. Flow 3 (offline) is a channel of the refresh journey, not a third entry point.
 
 Why this focus: every bank must bring existing files up to the new standard on a risk basis, most Belgian banks surveyed expect KYC workload to rise by 10 to 20%, customers lose access when a refresh request goes unanswered, and "confirm your details" is a standard phishing lure. Opening an account online is already served for EEA residents. The product question is what each due-diligence tier means for the customer's journey, not how risk is scored.
 
@@ -16,7 +16,7 @@ It rebuilds the job of PreBank (2016), a mobile app to pre-open a bank account, 
 - Problem (to confirm in interviews): he doesn't know which documents each bank wants; the fast online route needs itsme, which he can't set up yet; questions about income and where his money comes from feel intrusive when nobody explains them.
 
 **Martine, the existing customer (flow 2).** 52, customer for 14 years, banks on her phone. Gets a message: "please update your details".
-- Problem (assumed, labelled): the request asks for everything again, the deadline and the consequence of missing it are unclear, she can't tell whether the message is really from her bank, and she can't finish on her phone.
+- Problem (assumed, labelled): the request asks for everything again, the deadline and the consequence of missing it are unclear, she can't tell whether the message is really from her bank, and although she does all her other banking on her phone, the refresh sends her to a form or a branch.
 
 **Jos, the offline customer (flow 3, v1.0).** 78, customer for 40 years, no online banking; his branch closed. Gets a letter asking him to update his details.
 - Problem (assumed, labelled): he can't tell whether the letter is real, has no app, and the nearest branch is far.
@@ -40,8 +40,10 @@ All three personas are illustrative. Their problems are hypotheses until the int
 
 ## Success measures
 
-1. Five interviews by v0.2: two existing customers who received a refresh request (one aged 70 or older), two non-EU newcomers, one KYC operations person if reachable.
-2. Usability test with five people on both flows: completion rate, time to complete, hesitation points.
+1. Five interviews by v0.2 (31 Jan 2027): two existing customers who received a refresh request (one aged 70 or older), two non-EU newcomers, one KYC operations person.
+    - Recruitment: own network and LinkedIn for existing customers; the pro bono anchor organisation (recency plan, Move 3) and expat groups for newcomers; former banking colleagues on LinkedIn for KYC operations.
+    - Fallbacks, decided on 24 Jan 2027: no KYC operations person means a compliance consultant, or desk research on published AMLA and EBA material labelled as such; fewer than two newcomers means their interviews move to v1.0 and flow 1's problem stays a labelled hypothesis.
+2. Usability tests with synthetic identities: five people on flow 2, three on flow 1 (completion rate, time to complete, hesitation points); a paper walk-through of flow 3 with three people aged 65 or older; one walkthrough of the Analyst view with someone who has KYC or compliance experience, or a heuristic review if nobody is available.
 3. Flow 1 against the current state: steps, documents and fields compared with K-02.
 4. Flow 2 against a full re-onboarding: fields the customer must touch when only expired items are asked for; share finished on the first attempt; share finished without a branch visit.
 5. Pilot KPIs for the Analyst view (K-12) and an AI behaviour test set run against a live model (K-13).
@@ -49,9 +51,9 @@ All three personas are illustrative. Their problems are hypotheses until the int
 
 ## Scope
 
-**In:** current-state journey map from public bank pages; illustrative tier table; flows 1 and 2 clickable end to end; a no-link notice with reference code and staged escalation; digital identity first with a recorded photo fallback; "why we ask" on every question; data-use screen; pilot KPI sheet and AI behaviour test set in v0.2; offline route and Analyst view in v1.0; usability test and one iteration; English, French and Dutch.
+**In:** current-state journey map from public bank pages; illustrative tier table; flows 1 and 2 clickable end to end; a no-link notice with reference code and staged escalation; digital identity first with a recorded photo fallback; "why we ask" on every question; data-use screen; pilot KPI sheet (K-12) and AI behaviour test set (K-13) in v0.2; offline route and Analyst view in v1.0; usability test and one iteration; a WCAG 2.2 AA check of every flow; English, with French and Dutch shipped as drafts labelled "not yet reviewed by a fluent speaker" (D-29).
 
-**Out:** real identity checks, real screening, real bank systems, a live AI model, storage of any data, personal documents of test users, a business-customer flow, a Mozambique version (dropped 13 Dec 2026).
+**Out:** real identity checks, real screening, real bank systems, a live AI model inside the prototype (K-13 runs separately on synthetic cases), storage of any data, personal documents of test users, a business-customer flow, a Mozambique version (dropped 13 Dec 2026).
 
 ## Constraints
 
@@ -59,14 +61,41 @@ All three personas are illustrative. Their problems are hypotheses until the int
 - The identity step is simulated and labelled.
 - The tier table is labelled "illustrative" on screen and in the case study.
 - No data leaves the browser.
-- Budget: about 18 hours of Malick's time across weeks 3 to 12; Should items go first if a week is tight.
+- Budget: about 38 hours (35 to 40) of Malick's time in weeks 3 to 12 of the recency plan, 14 Dec 2026 to 21 Feb 2027 (D-28). That is most of the plan's 4 to 6 hours a week, so when a week is tight, cut in the order below before taking hours from the other moves.
+
+## Priorities and cut order (D-28)
+
+| Priority | Items |
+| --- | --- |
+| Must | Flow 2 (built); K-12 (written); K-13 run and written up; a minimal Analyst view (one scripted case and the KPI panel); the kycBank case study; the December build-log post |
+| Should | Flow 1 rework for the waiting period; the five interviews; French draft; usability test of flows 1 and 2; WCAG check |
+| Could | Flow 3 (offline) and its paper test; Dutch draft; the video |
+
+Cut order if a week slips: the video, then the Dutch draft, then flow 3, then the flow 1 rework.
+
+## Research and test ethics (D-30)
+
+- Interviews follow the K-05 consent script: read aloud, written notes without names, recording only after a yes.
+- Notes and quotes use participant codes (P1 to P5). No names, contact details or documents of participants go in the repo; any recording is deleted once the synthesis is written.
+- Usability tests use the synthetic identities in the prototype (Martine, Rafael, Jos). Participants never enter their own details or documents.
+
+## Use in the job search
+
+| When | What | Where |
+| --- | --- | --- |
+| By 31 Dec 2026 | Build-log post: why refresh rather than opening, with screenshots of the no-link notice and the escalation stages | LinkedIn |
+| v0.2, 31 Jan 2027 | Post on the K-13 finding and the change made because of it | LinkedIn |
+| v1.0, 21 Feb 2027 | Case study and 90-second video; repo made public and Pages switched on first | LinkedIn Featured, CV header link, kyc.malickmanso.com |
+| From now | 90-second interview story: the problem, one decision with its trade-off, the test finding | Interviews |
+
+CV line under Projects: "kycBank (personal project): KYC refresh prototype for a fictional Belgian bank under the EU AML Regulation; defined pilot KPIs and an AI behaviour test set for a KYC prototype."
 
 ## Releases
 
 | Release | Date | Contents |
 | --- | --- | --- |
 | v0.1 | Sun 10 Jan 2027 | Brief, journey map, rule notes, tier table, interview guide |
-| v0.2 | Sun 31 Jan 2027 | Interviews and synthesis; flow 2 as Keep Current (no-link notice, escalation stages, digital ID first); flow 1 reworked for the waiting period; pilot KPI sheet (K-12) and AI behaviour test set (K-13) |
-| v1.0 | Sun 21 Feb 2027 | Offline route (flow 3), Analyst view; French and Dutch; usability test, iteration, release notes, case study and video |
+| v0.2 | Sun 31 Jan 2027 | Flow 2 as Keep Current (built 14 Dec); K-12; K-13 run and written up; interviews and synthesis; flow 1 reworked for the waiting period |
+| v1.0 | Sun 21 Feb 2027 | Minimal Analyst view with the KPI panel; French and Dutch drafts; usability test, iteration, release notes, case study; offline route (flow 3) and video if the budget holds |
 
 After v1.0: joint-account status (moved out of v1.0 by D-27 to keep the budget).
