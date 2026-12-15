@@ -42,8 +42,9 @@ All three personas are illustrative. Their problems are hypotheses until the int
 
 1. Five interviews by v0.2 (31 Jan 2027): two existing customers who received a refresh request (one aged 70 or older), two non-EU newcomers, one KYC operations person.
     - Recruitment: own network and LinkedIn for existing customers; the pro bono anchor organisation (recency plan, Move 3) and expat groups for newcomers; former banking colleagues on LinkedIn for KYC operations.
+    - Minimum for v0.2: three interviews, two existing customers (one aged 70 or older) and one newcomer or KYC operations person. Below that, v0.2 ships and the measure moves to v1.0.
     - Fallbacks, decided on 24 Jan 2027: no KYC operations person means a compliance consultant, or desk research on published AMLA and EBA material labelled as such; fewer than two newcomers means their interviews move to v1.0 and flow 1's problem stays a labelled hypothesis.
-2. Usability tests with synthetic identities: five people on flow 2, three on flow 1 (completion rate, time to complete, hesitation points); a paper walk-through of flow 3 with three people aged 65 or older; one walkthrough of the Analyst view with someone who has KYC or compliance experience, or a heuristic review if nobody is available.
+2. Usability tests with synthetic identities: five people on flow 2, three on flow 1 (completion rate, time to complete, hesitation points); a paper walk-through of flow 3 with two people aged 65 or older; for the Analyst view, a heuristic review, plus a walkthrough with someone who has KYC or compliance experience if one is available. That is ten sessions at about 45 minutes each, notes included, so about 7.5 hours.
 3. Flow 1 against the current state: steps, documents and fields compared with K-02.
 4. Flow 2 against a full re-onboarding: fields the customer must touch when only expired items are asked for; share finished on the first attempt; share finished without a branch visit.
 5. Pilot KPIs for the Analyst view (K-12) and an AI behaviour test set run against a live model (K-13).
@@ -67,11 +68,11 @@ All three personas are illustrative. Their problems are hypotheses until the int
 
 | Priority | Items |
 | --- | --- |
-| Must | Flow 2 (built); K-12 (written); K-13 run and written up; a minimal Analyst view (one scripted case and the KPI panel); the kycBank case study; the December build-log post |
-| Should | Flow 1 rework for the waiting period; the five interviews; French draft; usability test of flows 1 and 2; WCAG check |
+| Must | Flow 2 (built); K-12 (written); K-13 run and written up; a minimal Analyst view (one scripted case and the KPI panel); three interviews; usability test of flow 2 with five people; the kycBank case study; the December build-log post |
+| Should | Flow 1 rework for the waiting period; interviews four and five; usability test of flow 1; French draft; WCAG check |
 | Could | Flow 3 (offline) and its paper test; Dutch draft; the video |
 
-Cut order if a week slips: the video, then the Dutch draft, then flow 3, then the flow 1 rework.
+Cut order if a week slips: the video, then the Dutch draft, then flow 3, then the flow 1 rework. If still over: the flow 1 usability test, then interviews four and five, then the French draft, then the WCAG check narrows to flow 2. Must items are never cut; their dates move instead.
 
 ## Research and test ethics (D-30)
 
@@ -85,6 +86,7 @@ Cut order if a week slips: the video, then the Dutch draft, then flow 3, then th
 | --- | --- | --- |
 | By 31 Dec 2026 | Build-log post: why refresh rather than opening, with screenshots of the no-link notice and the escalation stages | LinkedIn |
 | v0.2, 31 Jan 2027 | Post on the K-13 finding and the change made because of it | LinkedIn |
+| After v0.2, early Feb 2027 | Add the kycBank line to both CV masters, then rerun the CV builder's honesty checks | CV (in the CV chat) |
 | v1.0, 21 Feb 2027 | Case study and 90-second video; repo made public and Pages switched on first | LinkedIn Featured, CV header link, kyc.malickmanso.com |
 | From now | 90-second interview story: the problem, one decision with its trade-off, the test finding | Interviews |
 
@@ -94,7 +96,7 @@ CV line under Projects: "kycBank (personal project): KYC refresh prototype for a
 
 | Release | Date | Contents |
 | --- | --- | --- |
-| v0.1 | Sun 10 Jan 2027 | Brief, journey map, rule notes, tier table, interview guide |
+| v0.1 | Sun 10 Jan 2027 | Packaging of documents already written: brief revision 3 (15 Dec), journey map, rule notes, tier table, interview guide |
 | v0.2 | Sun 31 Jan 2027 | Flow 2 as Keep Current (built 14 Dec); K-12; K-13 run and written up; interviews and synthesis; flow 1 reworked for the waiting period |
 | v1.0 | Sun 21 Feb 2027 | Minimal Analyst view with the KPI panel; French and Dutch drafts; usability test, iteration, release notes, case study; offline route (flow 3) and video if the budget holds |
 

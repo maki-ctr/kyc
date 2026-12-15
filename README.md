@@ -16,6 +16,8 @@ The prototype shows how a Belgian retail bank could open accounts remotely for n
 | docs/K-11_decision_log.md | K-11 | Decisions with the option rejected |
 | docs/K-12_pilot_kpis.md | K-12 | Pilot KPI sheet for the Analyst view |
 | docs/K-13_ai_test_set.md | K-13 | AI behaviour test set: 18 synthetic cases, pass rules, scoring |
+| data/k13_cases.json | K-13 | The 18 synthetic cases, frozen once the runs start |
+| tests/k13_cases.test.js | K-13 | Checks every case against the tier table and the action order in prompt P1 |
 | docs/K-14_ai_act_dora_note.md | K-14 | EU AI Act and DORA note for the Analyst view |
 | index.html | | Landing page |
 | open.html, js/flow1.js, css/app.css | K-06 | Flow 1: a newcomer opens an account (9 screens) |
