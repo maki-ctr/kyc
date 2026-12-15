@@ -1,6 +1,6 @@
 # K-12 Pilot KPI sheet: Analyst view
 
-*Personal project with a fictional bank (kycBank). Not client work. This sheet treats the Analyst view (D-24) as if it were a bank pilot. No real bank data exists. Each baseline is one of three things, and says which: a value to measure in shadow mode, "no baseline: new measure", or a published figure given as context only. Decided by D-26, 14 Dec 2026; revised 15 Dec 2026 after review (accuracy added, definitions fixed, pre-registration added).*
+*Personal project with a fictional bank (kycBank). Not client work. This sheet treats the Analyst view (D-24) as if it were a bank pilot. No real bank data exists. Each baseline is one of three things, and says which: a value measured in the pilot itself (the control group or shadow mode), "no baseline: new measure", or a published figure given as context only. Decided by D-26, 14 Dec 2026; revised 15 Dec 2026 after review (accuracy added, definitions fixed, pre-registration added).*
 
 ## The question the pilot answers
 
