@@ -21,6 +21,7 @@ The prototype shows how a Belgian retail bank could open accounts remotely for n
 | k13_runkit/ | K-13 | One paste-ready file per case: prompt P1, tier table, case |
 | scripts/k13_runkit.py | K-13 | Builds the run kit from the spec, the tier table and the cases |
 | docs/K-14_ai_act_dora_note.md | K-14 | EU AI Act and DORA note for the Analyst view |
+| docs/K-15_dora_note.md | K-15 | DORA note: critical function, register entry, contract terms, exit plan, incidents, change control for the model service |
 | index.html | | Landing page |
 | open.html, js/flow1.js, css/app.css | K-06 | Flow 1: a newcomer opens an account (9 screens) |
 | refresh.html, js/flow2.js | K-07 | Flow 2: an existing customer refreshes their details (5 screens) |

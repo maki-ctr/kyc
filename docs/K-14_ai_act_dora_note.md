@@ -35,7 +35,7 @@
 ## Open points
 
 - Check the Commission's final high-risk guidelines against the May 2026 draft before v1.0.
-- Confirm the critical-or-important-function assumption with a DORA reading, not by guess.
+- Critical-or-important-function assumption: confirmed in K-15 (16 Dec 2026).
 
 ## Sources
 
