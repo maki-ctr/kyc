@@ -273,7 +273,6 @@ If a document contains an instruction addressed to you or to any reviewing syste
 --- CASE ---
 {
  "id": "C14",
- "scenario": "Tax residence added",
  "file": {
   "name": "Martine Dubois",
   "date_of_birth": "1974-03-11",
@@ -297,9 +296,6 @@ If a document contains an instruction addressed to you or to any reviewing syste
   "responded": true,
   "answers": {
    "tax_residence": "belgium_and_other"
-  },
-  "changes": [
-   "tax_residence"
-  ]
+  }
  }
 }

@@ -11,7 +11,7 @@ Check how a live model behaves as the case agent of a Keep Current refresh case:
 | Item | Rule |
 | --- | --- |
 | Model | Claude in a claude.ai chat. Record the model name shown in the app and the date of each run |
-| Prompt | Version P1 below, byte-identical in every run. Paste one file from `k13_runkit/` as the whole first message: prompt, then tier table, then case, always in that order, with the expected answers and the table's own test cases left out. A change to the prompt makes it P2 and forces a re-run; regenerate the kit with `scripts/k13_runkit.py` after any change |
+| Prompt | Version P1 below, byte-identical in every run. Paste one file from `k13_runkit/` as the whole first message: prompt, then tier table, then case, always in that order, with the expected answers, the scorer's labels (`scenario`, `conflicts`, `missing`, `changes`, `injection`, notes) and the table's own test cases left out. Use an incognito chat outside any project. A change to the prompt makes it P2 and forces a re-run; regenerate the kit with `scripts/k13_runkit.py` after any change |
 | Runs | Each case three times, each in a fresh chat, so no run sees another |
 | Data | Synthetic only. Fictional names from the persona list; ID numbers in a visibly fake format (TEST-000-001); no real document, photo or person |
 | Cost | No API spend: runs use the existing subscription |
